@@ -1,0 +1,1 @@
+export type ServiceMapT = (id: number) => Promise<number>

@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MembershipType {
+  Mensualidad
+  Tiquetera_16
+  Tiquetera_12
+}
+
+enum Status {
+  Activa
+  Expirada
+  Finalizada
+}
+
+model ProductType {
+  id       Int       @id @default(autoincrement())
+  name     String
+  products Product[]
+}
+
+model Product {
+  id            Int         @id @default(autoincrement())
+  name          String
+  stock         Int
+  price         Float
+  productType   ProductType @relation(fields: [productTypeId], references: [id])
+  productTypeId Int
+  sales         Sale[]
+}
+
+model Sale {
+  id        Int      @id @default(autoincrement())
+  quantity  Int
+  saleDate  DateTime @default(now())
+  productId Int
+  Product   Product  @relation(fields: [productId], references: [id])
+}
+
+model Membership {
+  id                 Int                   @id @default(autoincrement())
+  membership_type    MembershipType
+  total_days         Int?
+  duration_days      Int?
+  membershipsMembers Memberships_Members[]
+  price              Float
+}
+
+model Members {
+  id                 Int                   @id @default(autoincrement())
+  document           String                @unique
+  firstname          String
+  lastname           String
+  membershipsMembers Memberships_Members[]
+}
+
+model Memberships_Members {
+  id            Int        @id @default(autoincrement())
+  member_id     Int
+  Member        Members    @relation(fields: [member_id], references: [id], onDelete: Cascade)
+  membership_id Int
+  Membership    Membership @relation(fields: [membership_id], references: [id], onDelete: Cascade)
+  start_date    DateTime   @default(now())
+  end_date      DateTime?
+  days_used     Int?
+  status        Status
+  created_at    DateTime   @default(now())
+}
+
+// model Roles {
+//   id        Int         @id @default(autoincrement())
+//   rolname   String
+//   employees Employees[]
+// }
+
+// model Employees {
+//   id       Int    @id @default(autoincrement())
+//   document Int
+//   name     String
+//   Roles    Roles  @relation(fields: [rolId], references: [id])
+//   rolId    Int
+// }
