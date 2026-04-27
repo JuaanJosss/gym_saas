@@ -2,7 +2,6 @@
 
 import { AlertContext } from '@/src/contexts/AlertContext'
 import { ShowAlertOptions } from '@/src/types/Alert.type'
-import { AnimatePresence, } from 'motion/react'
 import React, { useCallback, useMemo, useState } from 'react'
 import { AlertRoot } from '../Components/AlertRoot'
 
@@ -45,11 +44,7 @@ export default function AlertProvider({ children }: { children: React.ReactNode 
     return (
         <AlertContext.Provider value={value} >
             {children}
-            <div className='fixed top-8 right-4 z-50 flex flex-col gap-2 pointer-events-none'>
-                <AnimatePresence mode='popLayout'>
-                    {alert.map((_, i) => <AlertRoot key={_.id} type={_.type} text={_.text} id={_.id!} />)}
-                </AnimatePresence>
-            </div>
+            <AlertRoot alert={alert} />
         </AlertContext.Provider>
     )
 }

@@ -37,8 +37,8 @@ export function RowText({ text, w }: { text: string, w?: string }) {
     return <td className={`p-3 text-center font-semibold capitalize ${w}`}>{text}</td>
 }
 
-export function RowLoader() {
-    return <tr><td colSpan={3} className="text-center p-5">Cargando...</td></tr>
+export function RowLoader({ span }: { span: number }) {
+    return <tr><td colSpan={span} className="text-center p-5">Cargando...</td></tr>
 }
 
 export default {

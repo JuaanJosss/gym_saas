@@ -69,27 +69,29 @@ input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0px 1000px var(--bg-aside-color) inset;
   -webkit-text-fill-color: white;
   background-color: var(--bg-aside-color);
-  transition: background-color 5000s ease-in-out 0s;
+  transition: background-color 2ms ease-in-out 0s;
 }
 
-dialog {
-  opacity: 0;
-  transform: scale(0.9) translateY(20px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    display 0.3s ease-out allow-discrete,
+[popover]:popover-open {
+  /* Reseteamos el posicionamiento nativo del navegador */
+  position: relative !important;
+  inset: unset !important;
+  margin: 0 !important;
+
+  /* Quitamos estilos visuales por defecto */
+  width: fit-content !important;
+  max-width: none !important;
+  max-height: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+
+  /* Aseguramos que se comporte como un bloque para que el stack (flex-col) funcione */
+  display: block !important;
 }
 
-
-dialog[open] {
-  opacity: 1;
-  transform: scale(1) translateY(0);
-}
-
-@starting-style {
-  dialog[open] {
-    opacity: 0;
-    transform: scale(0.5) translateY(20px);
-  }
+/* Opcional: Si quieres que las animaciones de Framer Motion no se corten */
+[popover] {
+  overflow: visible;
 }

@@ -950,6 +950,7 @@ export const Memberships_MembersScalarFieldEnum = {
   end_date: 'end_date',
   days_used: 'days_used',
   status: 'status',
+  is_current: 'is_current',
   created_at: 'created_at'
 } as const
 
@@ -1067,6 +1068,13 @@ export type EnumStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
  * Reference to a field of type 'Status[]'
  */
 export type ListEnumStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Status[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**

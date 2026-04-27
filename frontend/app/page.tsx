@@ -1,5 +1,5 @@
 import { dateFormatMonth } from "@/src/utils/formatters";
-import { getYesterday } from "@/src/utils/getOtherDates";
+import { getYesterday } from "@/src/utils/dates/date-transform.utils";
 
 import { BoxCompound } from "@/src/components/common/BoxCompound";
 import { todayTotal, totalOfKindSales, valuesData } from "@/src/data/prototype.data";

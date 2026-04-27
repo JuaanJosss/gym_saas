@@ -4,6 +4,7 @@ import { Membership, Prisma } from '../../generated/prisma/client.js';
 import { hasNextPage } from '../../globals/utils/has-next-page.function.js';
 import { membershipQueryDtoType } from './dto/membership.query.js';
 import { defaultPromise } from '../../common/types/promise.type.js';
+import { getMembershipType } from './dto/get-membreship.dto.js';
 
 @Injectable()
 export class MembershipService {
@@ -13,21 +14,19 @@ export class MembershipService {
         return await this.prismaService.membership.create({ data })
     }
 
-    // async getAll(query: membershipQueryDtoType): Promise<defaultPromise<Membership>> {
-    //     const { take = 5, cursor, orderby, sort } = query;
+    async getAll(query: membershipQueryDtoType): Promise<getMembershipType[]> {
+        const { take = 5, cursor, orderby, sort } = query;
 
-    //     const orderByPrisma: Prisma.MembershipOrderByWithRelationInput = {
-    //         [orderby]: sort
-    //     }
-
-    //     const membership = await this.prismaService.membership.findMany({
-    //         take: take + 1,
-    //         orderBy: orderByPrisma,
-    //         ...(cursor && { cursor: { id: cursor }, skip: 1 }),
-    //     });
-    //     const toReturn = hasNextPage(membership, take, m => m.id)
-    //     return toReturn;
-    // }
+        const membership = await this.prismaService.membership.findMany({
+            take,
+            select: {
+                id: true,
+                membership_type: true,
+                price: true
+            }
+        });
+        return membership;
+    }
 
     async update(
         where: Prisma.MembershipWhereUniqueInput,

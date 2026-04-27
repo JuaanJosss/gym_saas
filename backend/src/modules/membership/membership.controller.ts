@@ -16,12 +16,12 @@ export class MembershipController {
     return this.membershipService.create(createMembershipDto)
   }
 
-  // @Get()
-  // getAll(
-  //   @Query(new ZodValidatorPipe(membershipQueryDtoSchema)) query: membershipQueryDtoType
-  // ) {
-  //   return this.membershipService.getAll(query)
-  // }
+  @Get()
+  getAll(
+    @Query(new ZodValidatorPipe(membershipQueryDtoSchema)) query: membershipQueryDtoType
+  ) {
+    return this.membershipService.getAll(query)
+  }
 
 
   @Patch('/:id')

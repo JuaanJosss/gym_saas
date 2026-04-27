@@ -11,11 +11,11 @@ export class MembershipDateCheckCronService {
     @Cron('0 0 * * *', { timeZone: 'America/Bogota' })
     async expireMembership() {
         const now = new Date();
-        console.log('paso?');
 
         await this.prismaS.memberships_Members.updateMany({
             where: {
-                status: { equals: Status.Activa }
+                status: { equals: Status.Activa },
+                end_date: { lt: now }
             },
             data: { status: Status.Expirada }
         });

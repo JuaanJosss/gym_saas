@@ -1,5 +1,5 @@
 import './globals.css'
-import Aside from "@/src/components/common/aside/Aside";
+import Aside from "@/src/components/aside/Aside";
 import ModalProvider from "@/src/components/Modal/provider/ModalProvider";
 import AlertProvider from "@/src/components/Alert/provider/AlertProvider";
 

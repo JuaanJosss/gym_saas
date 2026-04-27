@@ -7,9 +7,9 @@ export const findAllMembersMembershipsDtoSchema = z.object({
     member_firstname: z.string(),
     member_lastname: z.string(),
     membership_type: z.string(),
-    star_date: z.string().nullable().optional(),
-    end_date: z.string().nullable().optional(),
-    days_used: z.coerce.number().optional(),
+    star_date: z.date().nullable().optional(),
+    end_date: z.date().nullable().optional(),
+    days_used: z.coerce.number().optional().nullable(),
     status: z.enum(Status)
 });
 

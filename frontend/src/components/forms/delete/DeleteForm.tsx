@@ -10,8 +10,6 @@ export default function DeleteForm({ id }: { id: number }) {
 
     return (
         <form action={handlerForm}>
-
-
             <Buttons.Submit text='Confirmar' />
         </form>
     )

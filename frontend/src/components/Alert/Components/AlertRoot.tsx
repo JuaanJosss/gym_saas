@@ -1,21 +1,40 @@
 import useAlertContext from "@/src/contexts/AlertContext"
-import { AlertStatusType } from "@/src/types/Alert.type"
-import { motion } from "motion/react"
+import { ShowAlertOptions } from "@/src/types/Alert.type"
+import { AnimatePresence, motion } from "motion/react"
 import AlertItem from "./AlertItem"
 
-export function AlertRoot({ text, type, id }: { text: string, type: AlertStatusType, id: string }) {
+export function AlertRoot({ alert }: { alert: ShowAlertOptions[] }) {
 
     const { closeAlert } = useAlertContext()
 
     return (
-        <motion.div
-            initial={{ x: 100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            layout
-            exit={{ x: 100, opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            onClick={() => closeAlert(id)}>
-            <AlertItem type={type} text={text} />
-        </motion.div>
+        <div className='fixed top-4 right-4 flex flex-col items-end gap-2 pointer-events-none z-50 w-full'>
+            <AnimatePresence mode='popLayout'>
+                {alert.map((_, i) => (
+                    <AlertItemWrapper alert={_} closeAlert={closeAlert} />
+                ))}
+            </AnimatePresence>
+        </div>
     )
 }
+
+
+type AlertItemWrapperProps = {
+    alert: ShowAlertOptions,
+    closeAlert: (id: string) => void
+}
+
+const AlertItemWrapper = ({ alert, closeAlert }: AlertItemWrapperProps) => {
+    return (
+        <motion.div
+            id={alert.id}
+            layout
+            initial={{ x: 100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: 100, opacity: 0 }}
+            onClick={() => closeAlert(alert.id!)}
+            className="pointer-events-auto border-none bg-transparent">
+            <AlertItem type={alert.type} text={alert.text} />
+        </motion.div>
+    );
+};

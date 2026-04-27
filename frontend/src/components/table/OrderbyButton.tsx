@@ -39,22 +39,20 @@ export default function OrderbyButton({ ColumnSort, ColumnName }: SortColumnType
             params.set(routeVars.page, '1');
         }
 
-        pushParams(params)
+        pushParams(params);
     }
 
     return (
-        <button onClick={() => clickHandler()} className={`text-sm w-7/12 p-1 text-black transition-all duration-300 hover:cursor-pointer ${isActive ? 'bg-bg-highlight text-white rounded-lg' : 'hover:bg-bg-soft'}`}>
+        <button
+            onClick={() => clickHandler()}
+            className={`text-sm w-7/12 p-1 text-black transition-all duration-300 hover:cursor-pointer ${isActive ? 'bg-bg-highlight text-white rounded-lg' : 'hover:bg-bg-soft'}`}>
             {ColumnName && (
                 <div className='capitalize flex gap-2 justify-center items-center'>
                     <span>{ColumnName}</span>
                     <ChevronUpIcon className={`${isActive ? '' : 'opacity-0'} size-4 transition-transform duration-300 inline-block ${isActive && !isAsc ? 'rotate-180' : ''}`} />
                 </div>
             )}
-
-            <div className={`flex gap-2 justify-center items-center capitalize`}>
-            </div>
+            <div className={`flex gap-2 justify-center items-center capitalize`}></div>
         </button>
     )
 }
-
-{/* <ChevronDownIcon className={`size-4 transition-transform duration-300 ${isActive && isAsc ? 'rotate-180' : ''}`} /> */ }
