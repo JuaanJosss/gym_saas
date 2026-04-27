@@ -2,11 +2,9 @@
 
 import { useModalContext } from "@/src/contexts/ModalContext"
 import { ArrowLeftEndOnRectangleIcon, MagnifyingGlassIcon, PencilIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline"
-import Link from "next/link"
 import { ComponentsMapType, MODAL_COMPONENTS } from "../../maps/ComponentsMap"
 import DeleteData, { DeleteProps } from "../forms/delete/DeleteData"
-import useAlertContext from "@/src/contexts/AlertContext"
-import MembersCreateForm from "../../content-pages/members/forms/CreateForm"
+import Link from "next/link"
 
 
 type OpenModalValuesType = {
@@ -15,11 +13,12 @@ type OpenModalValuesType = {
     id?: number
 }
 
-export function Search() {
+export function Search({ onClick, type = 'submit' }: { onClick?: () => void, type?: 'submit' | 'button' }) {
     return (
         <button
-            type='submit'
+            type={type}
             title="Buscar"
+            onClick={onClick}
             className='p-2.5 bg-gray-300 rounded-md hover:cursor-pointer hover:bg-gray-400 transition-colors duration-300 text-black flex gap-2 items-center'>
             Buscar
             <MagnifyingGlassIcon className="size-6" />
@@ -106,9 +105,6 @@ export function Delete({ id, type }: DeleteProps) {
 
 
 export function CancelTransaction() {
-    // const { close } = useModalContext()
-
-
     return (
         <div className="flex items-center justify-center">
             <button type="button"

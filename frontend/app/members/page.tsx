@@ -4,12 +4,15 @@ import FilterForm from "@/src/components/filter/FilterForm";
 import PaginatorButtons from "@/src/components/table/PaginatorButtons";
 import TableCompound from "@/src/components/table/TableCompound";
 import { TablesContent } from "@/src/data/TableContent";
-import { limitDefault, pageDefault, routes } from "@/src/routes/routes";
+import { routes } from "@/src/routes/routes";
 import { getAllMembers } from "@/src/services/members.service";
 import { QueryParamsType } from "@/src/types/common/common.types";
 import { MemberType } from "@/src/types/members/members.type";
-import { RouterValidator } from "@/src/utils/routerValidator.utils";
+import { defaultParams } from "@/src/utils/router/getDefaultParams";
+import { RouterValidator } from "@/src/utils/router/routerValidator.utils";
+
 import { RowColor } from "@/src/utils/table/row-color.utils";
+import { getTitlesLengthToSpan } from "@/src/utils/table/span-loader";
 
 type Props = {
     searchParams: Promise<QueryParamsType>
@@ -18,11 +21,13 @@ type Props = {
 export default async function Page({ searchParams }: Props) {
     const { limit, query, orderby, cursor, direction, sort, page } = await searchParams;
 
-    const route = `${routes.MEMBERS.link}?${pageDefault}&${limitDefault}`
+    const route = `${routes.MEMBERS.link}?${defaultParams}`
 
     RouterValidator({ values: { direction, limit, page, cursor }, route });
 
-    const members = await getAllMembers({ limit, query, cursor, direction, orderby: orderby, sort });
+    const { data: members } = await getAllMembers({ limit, query, cursor, direction, orderby: orderby, sort });
+
+    const spanLoader = getTitlesLengthToSpan(TablesContent.Members)
 
     return (
         <div className="h-screen flex flex-col">
@@ -36,12 +41,10 @@ export default async function Page({ searchParams }: Props) {
                 <div className="overflow-x-auto w-full table-fixed table-scroll h-[70vh]">
                     <table className="w-full border-collapse table-fixed">
                         <TableCompound.Header content={TablesContent.Members} />
-                        <TableCompound.Body>{members ? <TableContent members={members.data} /> : <TableCompound.RowLoader />}</TableCompound.Body>
+                        <TableCompound.Body>{members ? <TableContent members={members.data} /> : <TableCompound.RowLoader span={spanLoader} />}</TableCompound.Body>
                     </table>
                 </div>
                 <PaginatorButtons nextCursor={members?.nextCursor} prevCursor={members?.prevCursor} page={Number(page)} />
-
-
             </BoxCompound.Box >
         </div>
     )
@@ -55,7 +58,7 @@ function TableContent({ members }: { members: MemberType[] }) {
                 <TableCompound.RowText w="w-8/12" text={`${m.firstname} ${m.lastname}`} />
                 <td>
                     <div className="flex justify-center gap-2">
-                        <Buttons.Edit type="member_root" title={`Editar Usuario`} id={m.id} />
+                        <Buttons.Edit type="member_root" title={`Editar Miembro`} id={m.id} />
                         <Buttons.Delete id={m.id} type="member" />
                     </div>
                 </td>

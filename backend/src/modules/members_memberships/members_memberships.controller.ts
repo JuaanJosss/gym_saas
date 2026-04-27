@@ -18,7 +18,7 @@ export class MembersMembershipsController {
 
   @Get()
   findAll(@Query(new ZodValidatorPipe(MembershipMemberQuerySchema)) query: MembershipMemberQueryType) {
-    // return this.membersMembershipsService.findAll(query);
+    return this.membersMembershipsService.findAll(query);
   }
 
   @Get('find-one')

@@ -12,10 +12,16 @@ export default function useAllRoutesVars() {
     };
 
 
+    const RouterRefresh = () => {
+        router.refresh()
+    }
+
+
     return {
         searchParams,
         router,
         getParams,
-        pushParams
+        pushParams,
+        RouterRefresh
     }
 }

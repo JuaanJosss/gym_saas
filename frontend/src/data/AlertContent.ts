@@ -1,5 +1,6 @@
 
 
-export const AlertTexts: Record<string, string> = {
-    memberHasCreated: 'El miebro se ha registrado exitosamente'
+export const AlertTexts = {
+    memberHasCreated: 'El miembro se ha registrado exitosamente',
+    membershipHasCreated: 'Se ha regitrado la membresía exitosamente'
 }

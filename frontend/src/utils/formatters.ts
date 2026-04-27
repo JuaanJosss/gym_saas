@@ -1,9 +1,9 @@
 export function dateFormatComplete(date: Date) {
-    return Intl.DateTimeFormat('CO', { month: "long", day: '2-digit', year: 'numeric' }).format(date)
+    return Intl.DateTimeFormat('es-CO', { month: "long", day: '2-digit', year: 'numeric' }).format(date)
 }
 
 export function dateFormatMonth(date: Date) {
-    const month = Intl.DateTimeFormat('CO', { month: "long" }).format(date)
+    const month = Intl.DateTimeFormat('es-CO', { month: "long" }).format(date)
     return month.charAt(0).toUpperCase() + month.slice(1)
 }
 

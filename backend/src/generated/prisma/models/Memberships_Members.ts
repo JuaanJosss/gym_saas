@@ -48,6 +48,7 @@ export type Memberships_MembersMinAggregateOutputType = {
   end_date: Date | null
   days_used: number | null
   status: $Enums.Status | null
+  is_current: boolean | null
   created_at: Date | null
 }
 
@@ -59,6 +60,7 @@ export type Memberships_MembersMaxAggregateOutputType = {
   end_date: Date | null
   days_used: number | null
   status: $Enums.Status | null
+  is_current: boolean | null
   created_at: Date | null
 }
 
@@ -70,6 +72,7 @@ export type Memberships_MembersCountAggregateOutputType = {
   end_date: number
   days_used: number
   status: number
+  is_current: number
   created_at: number
   _all: number
 }
@@ -97,6 +100,7 @@ export type Memberships_MembersMinAggregateInputType = {
   end_date?: true
   days_used?: true
   status?: true
+  is_current?: true
   created_at?: true
 }
 
@@ -108,6 +112,7 @@ export type Memberships_MembersMaxAggregateInputType = {
   end_date?: true
   days_used?: true
   status?: true
+  is_current?: true
   created_at?: true
 }
 
@@ -119,6 +124,7 @@ export type Memberships_MembersCountAggregateInputType = {
   end_date?: true
   days_used?: true
   status?: true
+  is_current?: true
   created_at?: true
   _all?: true
 }
@@ -217,6 +223,7 @@ export type Memberships_MembersGroupByOutputType = {
   end_date: Date | null
   days_used: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at: Date
   _count: Memberships_MembersCountAggregateOutputType | null
   _avg: Memberships_MembersAvgAggregateOutputType | null
@@ -251,6 +258,7 @@ export type Memberships_MembersWhereInput = {
   end_date?: Prisma.DateTimeNullableFilter<"Memberships_Members"> | Date | string | null
   days_used?: Prisma.IntNullableFilter<"Memberships_Members"> | number | null
   status?: Prisma.EnumStatusFilter<"Memberships_Members"> | $Enums.Status
+  is_current?: Prisma.BoolFilter<"Memberships_Members"> | boolean
   created_at?: Prisma.DateTimeFilter<"Memberships_Members"> | Date | string
   Member?: Prisma.XOR<Prisma.MembersScalarRelationFilter, Prisma.MembersWhereInput>
   Membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
@@ -264,6 +272,7 @@ export type Memberships_MembersOrderByWithRelationInput = {
   end_date?: Prisma.SortOrderInput | Prisma.SortOrder
   days_used?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  is_current?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   Member?: Prisma.MembersOrderByWithRelationInput
   Membership?: Prisma.MembershipOrderByWithRelationInput
@@ -280,6 +289,7 @@ export type Memberships_MembersWhereUniqueInput = Prisma.AtLeast<{
   end_date?: Prisma.DateTimeNullableFilter<"Memberships_Members"> | Date | string | null
   days_used?: Prisma.IntNullableFilter<"Memberships_Members"> | number | null
   status?: Prisma.EnumStatusFilter<"Memberships_Members"> | $Enums.Status
+  is_current?: Prisma.BoolFilter<"Memberships_Members"> | boolean
   created_at?: Prisma.DateTimeFilter<"Memberships_Members"> | Date | string
   Member?: Prisma.XOR<Prisma.MembersScalarRelationFilter, Prisma.MembersWhereInput>
   Membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
@@ -293,6 +303,7 @@ export type Memberships_MembersOrderByWithAggregationInput = {
   end_date?: Prisma.SortOrderInput | Prisma.SortOrder
   days_used?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  is_current?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.Memberships_MembersCountOrderByAggregateInput
   _avg?: Prisma.Memberships_MembersAvgOrderByAggregateInput
@@ -312,6 +323,7 @@ export type Memberships_MembersScalarWhereWithAggregatesInput = {
   end_date?: Prisma.DateTimeNullableWithAggregatesFilter<"Memberships_Members"> | Date | string | null
   days_used?: Prisma.IntNullableWithAggregatesFilter<"Memberships_Members"> | number | null
   status?: Prisma.EnumStatusWithAggregatesFilter<"Memberships_Members"> | $Enums.Status
+  is_current?: Prisma.BoolWithAggregatesFilter<"Memberships_Members"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Memberships_Members"> | Date | string
 }
 
@@ -320,6 +332,7 @@ export type Memberships_MembersCreateInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
   Member: Prisma.MembersCreateNestedOneWithoutMembershipsMembersInput
   Membership: Prisma.MembershipCreateNestedOneWithoutMembershipsMembersInput
@@ -333,6 +346,7 @@ export type Memberships_MembersUncheckedCreateInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
 }
 
@@ -341,6 +355,7 @@ export type Memberships_MembersUpdateInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Member?: Prisma.MembersUpdateOneRequiredWithoutMembershipsMembersNestedInput
   Membership?: Prisma.MembershipUpdateOneRequiredWithoutMembershipsMembersNestedInput
@@ -354,6 +369,7 @@ export type Memberships_MembersUncheckedUpdateInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -365,6 +381,7 @@ export type Memberships_MembersCreateManyInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
 }
 
@@ -373,6 +390,7 @@ export type Memberships_MembersUpdateManyMutationInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -384,6 +402,7 @@ export type Memberships_MembersUncheckedUpdateManyInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -405,6 +424,7 @@ export type Memberships_MembersCountOrderByAggregateInput = {
   end_date?: Prisma.SortOrder
   days_used?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  is_current?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -423,6 +443,7 @@ export type Memberships_MembersMaxOrderByAggregateInput = {
   end_date?: Prisma.SortOrder
   days_used?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  is_current?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -434,6 +455,7 @@ export type Memberships_MembersMinOrderByAggregateInput = {
   end_date?: Prisma.SortOrder
   days_used?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  is_current?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -536,11 +558,16 @@ export type EnumStatusFieldUpdateOperationsInput = {
   set?: $Enums.Status
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type Memberships_MembersCreateWithoutMembershipInput = {
   start_date?: Date | string
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
   Member: Prisma.MembersCreateNestedOneWithoutMembershipsMembersInput
 }
@@ -552,6 +579,7 @@ export type Memberships_MembersUncheckedCreateWithoutMembershipInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
 }
 
@@ -592,6 +620,7 @@ export type Memberships_MembersScalarWhereInput = {
   end_date?: Prisma.DateTimeNullableFilter<"Memberships_Members"> | Date | string | null
   days_used?: Prisma.IntNullableFilter<"Memberships_Members"> | number | null
   status?: Prisma.EnumStatusFilter<"Memberships_Members"> | $Enums.Status
+  is_current?: Prisma.BoolFilter<"Memberships_Members"> | boolean
   created_at?: Prisma.DateTimeFilter<"Memberships_Members"> | Date | string
 }
 
@@ -600,6 +629,7 @@ export type Memberships_MembersCreateWithoutMemberInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
   Membership: Prisma.MembershipCreateNestedOneWithoutMembershipsMembersInput
 }
@@ -611,6 +641,7 @@ export type Memberships_MembersUncheckedCreateWithoutMemberInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
 }
 
@@ -647,6 +678,7 @@ export type Memberships_MembersCreateManyMembershipInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
 }
 
@@ -655,6 +687,7 @@ export type Memberships_MembersUpdateWithoutMembershipInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Member?: Prisma.MembersUpdateOneRequiredWithoutMembershipsMembersNestedInput
 }
@@ -666,6 +699,7 @@ export type Memberships_MembersUncheckedUpdateWithoutMembershipInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -676,6 +710,7 @@ export type Memberships_MembersUncheckedUpdateManyWithoutMembershipInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -686,6 +721,7 @@ export type Memberships_MembersCreateManyMemberInput = {
   end_date?: Date | string | null
   days_used?: number | null
   status: $Enums.Status
+  is_current: boolean
   created_at?: Date | string
 }
 
@@ -694,6 +730,7 @@ export type Memberships_MembersUpdateWithoutMemberInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Membership?: Prisma.MembershipUpdateOneRequiredWithoutMembershipsMembersNestedInput
 }
@@ -705,6 +742,7 @@ export type Memberships_MembersUncheckedUpdateWithoutMemberInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -715,6 +753,7 @@ export type Memberships_MembersUncheckedUpdateManyWithoutMemberInput = {
   end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   days_used?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  is_current?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -728,6 +767,7 @@ export type Memberships_MembersSelect<ExtArgs extends runtime.Types.Extensions.I
   end_date?: boolean
   days_used?: boolean
   status?: boolean
+  is_current?: boolean
   created_at?: boolean
   Member?: boolean | Prisma.MembersDefaultArgs<ExtArgs>
   Membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
@@ -741,6 +781,7 @@ export type Memberships_MembersSelectCreateManyAndReturn<ExtArgs extends runtime
   end_date?: boolean
   days_used?: boolean
   status?: boolean
+  is_current?: boolean
   created_at?: boolean
   Member?: boolean | Prisma.MembersDefaultArgs<ExtArgs>
   Membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
@@ -754,6 +795,7 @@ export type Memberships_MembersSelectUpdateManyAndReturn<ExtArgs extends runtime
   end_date?: boolean
   days_used?: boolean
   status?: boolean
+  is_current?: boolean
   created_at?: boolean
   Member?: boolean | Prisma.MembersDefaultArgs<ExtArgs>
   Membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
@@ -767,10 +809,11 @@ export type Memberships_MembersSelectScalar = {
   end_date?: boolean
   days_used?: boolean
   status?: boolean
+  is_current?: boolean
   created_at?: boolean
 }
 
-export type Memberships_MembersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "member_id" | "membership_id" | "start_date" | "end_date" | "days_used" | "status" | "created_at", ExtArgs["result"]["memberships_Members"]>
+export type Memberships_MembersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "member_id" | "membership_id" | "start_date" | "end_date" | "days_used" | "status" | "is_current" | "created_at", ExtArgs["result"]["memberships_Members"]>
 export type Memberships_MembersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Member?: boolean | Prisma.MembersDefaultArgs<ExtArgs>
   Membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
@@ -798,6 +841,7 @@ export type $Memberships_MembersPayload<ExtArgs extends runtime.Types.Extensions
     end_date: Date | null
     days_used: number | null
     status: $Enums.Status
+    is_current: boolean
     created_at: Date
   }, ExtArgs["result"]["memberships_Members"]>
   composites: {}
@@ -1231,6 +1275,7 @@ export interface Memberships_MembersFieldRefs {
   readonly end_date: Prisma.FieldRef<"Memberships_Members", 'DateTime'>
   readonly days_used: Prisma.FieldRef<"Memberships_Members", 'Int'>
   readonly status: Prisma.FieldRef<"Memberships_Members", 'Status'>
+  readonly is_current: Prisma.FieldRef<"Memberships_Members", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"Memberships_Members", 'DateTime'>
 }
     

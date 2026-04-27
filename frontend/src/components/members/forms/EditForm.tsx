@@ -2,15 +2,15 @@
 
 import { MemberType } from "@/src/types/members/members.type"
 import { useForm } from "react-hook-form"
-import CustomInput from "../../../components/common/Inputs"
-import * as Buttons from "../../../components/common/Buttons"
+import { Inputs } from "../../common/Inputs"
+import * as Buttons from "../../common/Buttons"
 import { FullnameValidator, NumbersValidator, RequiredValidator } from "@/src/validator/forms.validator"
 import { updateMember } from "@/src/services/members.service"
 import { useModalContext } from "@/src/contexts/ModalContext"
 import { useRouter } from "next/navigation"
 
 export default function MemberEditForm({ memberData }: { memberData: MemberType }) {
-    const { close, setLoading } = useModalContext()
+    const { close } = useModalContext()
     const router = useRouter()
     const { id, document, firstname, lastname } = memberData;
 
@@ -24,11 +24,8 @@ export default function MemberEditForm({ memberData }: { memberData: MemberType 
     const { register, handleSubmit, reset, formState: { errors } } = useForm<MemberType>({ defaultValues })
 
     const handlerSubmit = async (data: MemberType) => {
-        setLoading(true)
         const response = await updateMember(data)
-
         if (response === 200) {
-            setLoading(false)
             close();
             router.refresh()
         }
@@ -36,8 +33,8 @@ export default function MemberEditForm({ memberData }: { memberData: MemberType 
 
     return (
         <>
-            <form onSubmit={handleSubmit(handlerSubmit)} className="md:w-10/12 mx-auto h-full my-auto flex flex-col justify-center">
-                <CustomInput
+            <form onSubmit={handleSubmit(handlerSubmit)} className="md:w-10/12 mx-auto h-full my-auto flex flex-col justify-center gap-2">
+                <Inputs.CustomInput
                     id="document"
                     placeholder="Documento"
                     label="Documento"
@@ -46,7 +43,7 @@ export default function MemberEditForm({ memberData }: { memberData: MemberType 
                         pattern: { value: NumbersValidator.regex, message: NumbersValidator.message }
                     })}
                     error={errors.document} />
-                <CustomInput
+                <Inputs.CustomInput
                     id="firstname"
                     placeholder="Nombre"
                     label="Nombre"
@@ -55,7 +52,7 @@ export default function MemberEditForm({ memberData }: { memberData: MemberType 
                         pattern: { value: FullnameValidator.regex, message: FullnameValidator.message }
                     })}
                     error={errors.firstname} />
-                <CustomInput
+                <Inputs.CustomInput
                     id="lastname"
                     placeholder="Apellido"
                     label="Apellido"

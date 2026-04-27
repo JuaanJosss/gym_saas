@@ -20,9 +20,9 @@ export class MembersController {
     return this.membersService.findAll(query);
   }
 
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: string) {
-    return this.membersService.findOne({ id: +id });
+  @Get(':document')
+  findOne(@Param('document') id: string) {
+    return this.membersService.findOne({ document: id });
   }
 
   @Patch(':id')

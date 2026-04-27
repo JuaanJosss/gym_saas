@@ -15,7 +15,7 @@ import {
     ChartOptions,
     ScriptableContext,
 } from 'chart.js';
-import { getTotalDaysOfmonth } from "@/src/utils/getOtherDates";
+import { getTotalDaysOfmonth } from "@/src/utils/dates/date-transform.utils";
 import { useButtonContext } from "@/src/contexts/useButtonContext";
 import { PeriodEnum } from "@/src/types/common/common.types";
 

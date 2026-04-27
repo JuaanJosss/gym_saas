@@ -5,8 +5,6 @@ import { routeVars } from '@/src/routes/routes'
 import { CursorType, DirectionType } from '@/src/types/common/common.types'
 import { ArrowLeftCircleIcon, ArrowRightCircleIcon } from '@heroicons/react/16/solid'
 
-
-
 type buttonsProps = {
     page: number
     nextCursor: CursorType['nextCursor']
@@ -15,10 +13,9 @@ type buttonsProps = {
 
 export default function PaginatorButtons({ nextCursor, prevCursor, page }: buttonsProps) {
     const { pushParams, getParams } = useAllRoutesVars()
-
-
     const goToPage = (newPage: number, direction: DirectionType) => {
-        const params = getParams()
+        const params = getParams();
+
 
         params.set(routeVars.page, newPage.toString())
         if (direction === 'next' && nextCursor) {

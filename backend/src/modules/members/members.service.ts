@@ -1,17 +1,19 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma_fold/prisma.service.js';
-import { Members, Prisma, PrismaClient } from '../../generated/prisma/client.js';
+import { Members, Prisma } from '../../generated/prisma/client.js';
 import { defaultPromise } from '../../common/types/promise.type.js';
 import { GetMembersQueryType } from './dto/find-all_member.query.js';
 import { filterValidator } from '../members_memberships/validator/filter.validator.js';
-// import { separator } from '../../common/schemas/query.default.js';
-import { OrderByCreator, PaginatorCreator, OperatorCreator, CursorFilter, CreateCursors } from '../../globals/utils/paginator-creator.function.js';
+import { OrderByCreator, PaginatorCreator, OperatorCreator, CreateCursors } from '../../globals/utils/paginator-creator.function.js';
 
 @Injectable()
 export class MembersService {
   constructor(private prismaService: PrismaService) { }
 
   async create(data: Prisma.MembersCreateInput): Promise<Members> {
+
+
+
     const memberExist: Members | null = await this.prismaService.members.findUnique({ where: { document: data.document } })
 
     if (!memberExist) {
@@ -48,19 +50,6 @@ export class MembersService {
     };
 
     let operator = OperatorCreator(isNext, sort);
-    // console.log(`order: ${orderBy}\noperator: ${operator}`);
-
-
-    // let operator: 'gt' | 'lt'
-
-    // if (isNext) {
-    //   operator = sort === 'asc' ? 'gt' : 'lt';
-    // } else {
-    //   operator = sort === 'asc' ? 'lt' : 'gt';
-    // }
-
-
-    // let cursorFilter = CursorFilter<Prisma.MembersWhereInput>(numberfield, cursor, orderby, operator)
 
     let cursorFilter: Prisma.MembersWhereInput = {}
     if (cursor) {
@@ -79,7 +68,6 @@ export class MembersService {
       }
     }
 
-
     const members = await this.prismaService.members.findMany({
       take: limit + 1,
       orderBy,
@@ -87,29 +75,6 @@ export class MembersService {
         AND: [searchFilter, cursorFilter]
       },
     });
-
-    // const hasMore = members.length > limit
-    // let data = hasMore ? members.slice(0, limit) : members
-
-    // let { data, hasMore } = HasMore(members, limit)
-
-    // if (isPrev) {
-    //   data = data.reverse()
-    // }
-
-    // const { firstRecord, lastRecord } = CreateFisrtNLastData(data)
-
-
-    // nextCursor = (isNext ? hasMore : true) && lastRecord ? BuildCursor<Members>(lastRecord, orderby, lastRecord.id) : null
-    // prevCursor = (isPrev ? hasMore : !!cursor) && data.length ? BuildCursor(firstRecord, orderby, firstRecord.id) : null
-
-    // return {
-    //   data,
-    //   nextCursor,
-    //   prevCursor,
-    // }
-
-    // console.log(CreateCursors<Members>(members, limit, isNext, isPrev, cursor, orderby));
 
     return CreateCursors<Members>(members, limit, isNext, isPrev, cursor, orderby)
   }

@@ -76,6 +76,7 @@ model Memberships_Members {
   end_date      DateTime?
   days_used     Int?
   status        Status
+  is_current    Boolean
   created_at    DateTime   @default(now())
 }
 

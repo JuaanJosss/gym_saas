@@ -13,15 +13,12 @@ export type DeleteProps = {
 
 export default function DeleteData({ id, type }: DeleteProps) {
     const router = useRouter()
-    const { close, setLoading } = useModalContext()
+    const { close, } = useModalContext()
     const fn = FnDeleteMap[type]
 
     const handlerForm = async () => {
-        setLoading(true);
         const response = await fn(id)
-
         if (response === 200) {
-            setLoading(false);
             close()
             router.refresh()
         }
